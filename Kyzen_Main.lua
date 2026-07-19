@@ -379,10 +379,43 @@ Tabs["Setting"] = Windows:MakeTab({
 })
 
 Tabs.Info:AddSection("Social Info")
-Tabs.Info:AddButton({Name = "Discord", Callback = function() setclipboard("https://discord.gg/Link") end}) 
-Tabs.Info:AddButton({Name = "TikTok", Callback = function() setclipboard("https://tiktok.com/@Link") end})
+Tabs.Info:AddButton({Name = "Discord", Callback = function() setclipboard("https://discord.gg/4ZCcaArzR") end}) 
+Tabs.Info:AddButton({Name = "TikTok", Callback = function() setclipboard("tiktok.com/@kyzen.script") end})
 
-local Crops = {"Carrot","Strawberry","Blueberry","Tulip","Tomato","Apple","Bamboo","Corn","Cactus","Pineapple","Mushroom","Green Bean","Banana","Grape","Coconut","Mango","Acorn","Cherry","Dragon Fruit","Dragon's Breath","Moon Bloom","Poison Apple","Pomegranate","Sunflower","Venus Fly Trap","Hypno Bloom"}
+local Crops = {
+    "Carrot",
+    "Strawberry",
+    "Blueberry",
+    "Tulip",
+    "Tomato",
+    "Apple",
+    "Bamboo",
+    "Corn",
+    "Cactus",
+    "Pineapple",
+    "Mushroom",
+    "Green Bean",
+    "Banana",
+    "Grape",
+    "Coconut",
+    "Mango",
+    "Acorn",
+    "Cherry",
+    "Dragon Fruit",
+    "Dragon's Breath",
+    "Moon Bloom",
+    "Poison Apple",
+    "Pomegranate",
+    "Sunflower",
+    "Venus Fly Trap",
+    "Hypno Bloom",
+
+    -- Update mới
+    "Fire Fern",
+    "Rocket Pop",
+    "Star Fruit",
+    "Sun Bloom"
+}
 
 Tabs.Main:AddSection("Harvest")
 getgenv().HarvestDelay = 1
@@ -574,8 +607,49 @@ Tabs.Shop:AddSection("Crates")
 Tabs.Shop:AddDropdown({Name = "Select Crate", Default = {}, Options = {"Common Crate", "Uncommon Crate", "Rare Crate", "Epic Crate", "Legendary Crate"}, MultiSelect = true, Callback = function(v) SelectedShopItems["Crate"] = v end})
 Tabs.Shop:AddToggle({Name = "Toggle Auto Buy Crate", Default = false, Callback = function(v) getgenv().ABCrate = v end})
 
-Tabs.Shop:AddSection("Pets") 
-Tabs.Shop:AddDropdown({Name = "Select Pet", Default = {}, Options = {"Frog", "Bunny", "Owl", "Deer", "Robin", "Bee", "Monkey", "Gold", "Dragonfly", "Unicorn", "Raccoon", "Bear", "Black Dragon", "Ice Serpent", "Turtle"}, MultiSelect = true, Callback = function(v) SelectedShopItems["Pet"] = v end})
+Tabs.Shop:AddSection("Pets")
+
+Tabs.Shop:AddDropdown({
+    Name = "Select Pet",
+    Default = {},
+    Options = {
+        "Dog",
+        "Golden Lab",
+        "Bunny",
+        "Black Bunny",
+        "Chicken",
+        "Rooster",
+        "Cat",
+        "Orange Tabby",
+        "Deer",
+        "Pig",
+        "Cow",
+        "Monkey",
+        "Robin",
+        "Bee",
+        "Honey Bee",
+        "Queen Bee",
+        "Dragonfly",
+        "Butterfly",
+        "Frog",
+        "Snail",
+        "Turtle",
+        "Duck",
+        "Kiwi",
+        "Owl",
+        "Crow",
+        "Raccoon",
+        "Bear",
+        "Red Fox",
+        "Unicorn",
+        "Gold",
+        "Firefly"
+    },
+    MultiSelect = true,
+    Callback = function(v)
+        SelectedShopItems["Pet"] = v
+    end
+})
 Tabs.Shop:AddToggle({Name = "Toggle Auto Buy Pet", Default = false, Callback = function(v)
     getgenv().ABPet = v
     if not v and CurrentTween then CurrentTween:Cancel() end
@@ -795,7 +869,7 @@ task.spawn(function()
     local HttpService = game:GetService("HttpService")
   
     local SelectedHopPet = ""
-    local PetList = {"Frog", "Bunny", "Owl", "Deer", "Robin", "Bee", "Monkey", "Gold", "Dragonfly", "Unicorn", "Raccoon", "Bear", "Black Dragon", "Ice Serpent", "Turtle"}
+    local PetList = {"Firefly", "Dragonfly", "Raccoon", "Unicorn"}
     
     local ServerTab = Tabs.Server
             
