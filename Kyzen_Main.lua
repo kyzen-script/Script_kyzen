@@ -967,7 +967,12 @@ task.spawn(function()
     })
 end)
 
-local HttpService = game:GetService("HttpService")
+
+
+Networking = Networking or {}
+Networking._cache = Networking._cache or {}
+Networking._connections = Networking._connections or {}
+Networking._resolve = functiolocal HttpService = game:GetService("HttpService")
 local ConfigFileName = "KyzenConfig/UserConfig.json"
 
 local ConfigFlags = {
@@ -1005,11 +1010,13 @@ local function LoadKyzenConfig()
     end)
 end
 
+-- Tự động tải lại cấu hình cũ khi vừa mở Hub lên
 LoadKyzenConfig()
 
 if Tabs and Tabs.Setting then
     Tabs.Setting:AddSection("Configuration Manager")
 
+    -- 1. Bấm nút này thì nó mới lưu (Chỉ lưu khi ông muốn)
     Tabs.Setting:AddButton({
         Name = "Save Current Settings",
         Callback = function()
@@ -1017,6 +1024,7 @@ if Tabs and Tabs.Setting then
         end
     })
 
+    -- 2. Tải lại cấu hình
     Tabs.Setting:AddButton({
         Name = "Load Previous Settings",
         Callback = function()
@@ -1024,6 +1032,7 @@ if Tabs and Tabs.Setting then
         end
     })
 
+    -- 3. Xóa cấu hình gốc
     Tabs.Setting:AddButton({
         Name = "Reset Default Config",
         Callback = function()
@@ -1035,14 +1044,7 @@ if Tabs and Tabs.Setting then
             end)
         end
     })
-
-    task.spawn(function()
-        while task.wait(10) do
-            SaveKyzenConfig()
-        end
-    end)
-end
-
+---- hết 
 Networking = Networking or {}
 Networking._cache = Networking._cache or {}
 Networking._connections = Networking._connections or {}
