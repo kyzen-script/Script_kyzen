@@ -967,10 +967,16 @@ task.spawn(function()
     })
 end)
 
+local HttpService = game:GetService("HttpService")
+
 Networking = Networking or {}
 Networking._cache = Networking._cache or {}
 Networking._connections = Networking._connections or {}
-Networking._resolve = functiolocal HttpService = game:GetService("HttpService")
+
+Networking._resolve = function()
+    return NetworkModule
+end
+
 local ConfigFileName = "KyzenConfig/UserConfig.json"
 
 local ConfigFlags = {
